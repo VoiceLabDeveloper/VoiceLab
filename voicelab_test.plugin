@@ -1,0 +1,32 @@
+from typing import Any, List
+
+from base_plugin import BasePlugin
+from ui.settings import Header, Text
+
+__id__ = "voicelab_test"
+__name__ = "VoiceLab Test"
+__description__ = "A small diagnostic plugin for testing plugin loading on your device."
+__author__ = "VoiceLab"
+__version__ = "0.1.0"
+__icon__ = "exteraPlugins/1"
+__app_version__ = ">=12.5.1"
+__sdk_version__ = ">=1.4.4.3"
+__category__ = ["media", "tools"]
+
+
+class VoiceLabTestPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.logger.info("VoiceLab Test loaded successfully")
+
+    def on_plugin_unload(self):
+        self.logger.info("VoiceLab Test unloaded")
+
+    def create_settings(self) -> List[Any]:
+        return [
+            Header(text="VoiceLab — диагностика"),
+            Text(
+                text="Тестовый плагин загружен. "
+                     "На этом этапе звук не изменяется. "
+                     "Следующий этап — проверка возможностей аудиоперехвата."
+            ),
+        ]
